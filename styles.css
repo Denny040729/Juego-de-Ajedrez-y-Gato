@@ -1,0 +1,289 @@
+:root {
+  color-scheme: light;
+  --fondo: #f6f7f9;
+  --texto: #1d2433;
+  --texto-suave: #687386;
+  --linea: #d9dee8;
+  --panel: #ffffff;
+  --acento: #176b87;
+  --acento-rojo: #d94848;
+  --dorado: #d8aa3f;
+  --casilla-oscura: #7a9469;
+  --casilla-clara: #eef0d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.aplicacion {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.barra-superior {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--linea);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.barra-superior p,
+.panel p {
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
+
+.pestanas {
+  display: inline-flex;
+  border: 1px solid var(--linea);
+  background: var(--panel);
+}
+
+.pestana,
+.boton-secundario {
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  min-height: 40px;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.pestana.activa {
+  background: var(--acento);
+  color: #fff;
+}
+
+.boton-secundario {
+  border: 1px solid var(--linea);
+  background: var(--panel);
+}
+
+.vista {
+  display: none;
+}
+
+.vista.activa {
+  display: block;
+}
+
+.distribucion-juego {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 360px;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.zona-juego,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  padding: 18px;
+}
+
+.encabezado-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tablero-gato {
+  width: min(520px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.casilla-gato {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--linea);
+  background: #fbfcfe;
+  color: var(--acento);
+  font-size: clamp(48px, 10vw, 86px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.casilla-gato.o {
+  color: var(--acento-rojo);
+}
+
+.casilla-gato.ganadora {
+  border-color: var(--dorado);
+  background: #fff8df;
+}
+
+.tablero-ajedrez {
+  width: min(640px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border: 2px solid #2f3c2c;
+  overflow: hidden;
+}
+
+.casilla-ajedrez {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: clamp(24px, 5.5vw, 54px);
+  cursor: pointer;
+}
+
+.casilla-ajedrez.clara {
+  background: var(--casilla-clara);
+}
+
+.casilla-ajedrez.oscura {
+  background: var(--casilla-oscura);
+}
+
+.casilla-ajedrez.seleccionada::after,
+.casilla-ajedrez.legal::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 3px solid var(--dorado);
+  pointer-events: none;
+}
+
+.casilla-ajedrez.legal::after {
+  inset: auto;
+  width: 28%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(23, 107, 135, 0.55);
+}
+
+.estado {
+  min-height: 48px;
+  line-height: 1.45;
+}
+
+.marcador-ajedrez {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.marcador-ajedrez div {
+  border: 1px solid var(--linea);
+  background: #fbfcfe;
+  padding: 10px;
+}
+
+.marcador-ajedrez span,
+.marcador-ajedrez strong {
+  display: block;
+}
+
+.marcador-ajedrez span {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.marcador-ajedrez strong {
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.registro {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  color: var(--texto);
+  line-height: 1.45;
+  max-height: 430px;
+  overflow: auto;
+}
+
+.registro li {
+  margin-bottom: 8px;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.leyenda b {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 2px solid var(--dorado);
+}
+
+.leyenda span:last-child b {
+  border: 0;
+  border-radius: 50%;
+  background: rgba(23, 107, 135, 0.55);
+}
+
+@media (max-width: 840px) {
+  .barra-superior,
+  .encabezado-seccion {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pestanas,
+  .pestana,
+  .boton-secundario {
+    width: 100%;
+  }
+
+  .distribucion-juego {
+    grid-template-columns: 1fr;
+  }
+
+  .marcador-ajedrez {
+    grid-template-columns: 1fr;
+  }
+}

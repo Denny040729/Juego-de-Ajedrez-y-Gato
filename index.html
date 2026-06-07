@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juego de Ajedrez y Gato</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="aplicacion">
+    <header class="barra-superior">
+      <div>
+        <h1>Juego de Ajedrez y Gato</h1>
+        <p>Programas interactivos para observar reglas, algoritmos y toma de decisiones.</p>
+      </div>
+      <nav class="pestanas" aria-label="Seleccionar juego">
+        <button class="pestana activa" data-vista="gato">Gato</button>
+        <button class="pestana" data-vista="ajedrez">Ajedrez</button>
+      </nav>
+    </header>
+
+    <section id="gato" class="vista activa" aria-labelledby="titulo-gato">
+      <div class="distribucion-juego">
+        <section class="zona-juego">
+          <div class="encabezado-seccion">
+            <h2 id="titulo-gato">Juego de Gato</h2>
+            <button id="reiniciar-gato" class="boton-secundario">Reiniciar</button>
+          </div>
+          <div id="tablero-gato" class="tablero-gato" aria-label="Tablero de gato"></div>
+        </section>
+        <aside class="panel">
+          <h3>Decisiones del sistema</h3>
+          <p id="estado-gato" class="estado">Tu turno: X</p>
+          <ol id="registro-gato" class="registro"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ajedrez" class="vista" aria-labelledby="titulo-ajedrez">
+      <div class="distribucion-juego">
+        <section class="zona-juego">
+          <div class="encabezado-seccion">
+            <h2 id="titulo-ajedrez">Juego de Ajedrez</h2>
+            <button id="reiniciar-ajedrez" class="boton-secundario">Reiniciar</button>
+          </div>
+          <div id="tablero-ajedrez" class="tablero-ajedrez" aria-label="Tablero de ajedrez"></div>
+        </section>
+        <aside class="panel">
+          <h3>Analisis del turno</h3>
+          <p id="estado-ajedrez" class="estado">Selecciona una pieza blanca.</p>
+          <div class="marcador-ajedrez" aria-label="Puntaje del juego de ajedrez">
+            <div>
+              <span>Blancas</span>
+              <strong id="puntaje-blancas">0</strong>
+            </div>
+            <div>
+              <span>Negras</span>
+              <strong id="puntaje-negras">0</strong>
+            </div>
+            <div>
+              <span>Ventaja</span>
+              <strong id="ventaja-ajedrez">Empate</strong>
+            </div>
+          </div>
+          <div class="leyenda">
+            <span><b></b> seleccionada</span>
+            <span><b></b> movimiento legal</span>
+          </div>
+          <ol id="registro-ajedrez" class="registro"></ol>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
